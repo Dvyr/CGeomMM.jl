@@ -1,0 +1,10 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.4"
+manifest_format = "2.0"
+project_hash = "443a12068e97fae47c4e3edf4cf17223501e4362"
+
+[[deps.CGeomMM]]
+path = "."
+uuid = "4348c400-bd1e-410c-9e1a-647f5523f4f1"
+version = "1.0.0-DEV"

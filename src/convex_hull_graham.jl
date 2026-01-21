@@ -1,5 +1,5 @@
 
-using GeometryBasics
+using GeometryBasics, Distances
 
 # ============================================================
 # I/O UTILITIES
@@ -71,11 +71,13 @@ end
 @inline is_left(a::Point2f, b::Point2f, c::Point2f) =
     area_sign(a, b, c) > 0
 
+"""
 @inline function dist2(p::Point2f, q::Point2f)
     dx = p[1] - q[1]
     dy = p[2] - q[2]
     dx*dx + dy*dy
 end
+"""
 
 @inline function is_colinear(p, q, r; atol=1f-6)
     abs(area_sign(p, q, r)) ≤ atol
@@ -114,7 +116,7 @@ end
 
     abs(cross) > 1f-6 ?
         cross > 0 :
-        dist2(p, p0) < dist2(q, p0)
+        sqeuclidean(p, p0) < sqeuclidean(q, p0)
 end
 
 """
@@ -158,9 +160,9 @@ function filter_colinear_points!(points::Vector{Point2f})
         end
 
         max_idx = i
-        max_d2 = dist2(points[i], p0)
+        max_d2 = sqeuclidean(points[i], p0)
         for k in i+1:j-1
-            d2 = dist2(points[k], p0)
+            d2 = sqeuclidean(points[k], p0)
             if d2 > max_d2
                 max_d2 = d2
                 max_idx = k
